@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA AI — Examinations, Reimagined by AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e1b18;
+      --body: #4a443e;
+      --cream: #fff3d6;
+      --paper: #fff9ec;
+      --yellow: #fcd34d;
+      --amber: #fbbf24;
+      --mint: #34d399;
+      --rose: #fb7185;
+      --sky: #bae6fd;
+      --blue: #38bdf8;
+      --pink: #ffe4e6;
+      --peach: #ffe8b8;
+      --navy: #0c4a6e;
+      --wine: #881337;
+      --line: #d6c7b2;
+      --shadow: 5px 5px 0 var(--ink);
+      --shadow-sm: 3px 3px 0 var(--ink);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: var(--body);
+      background: var(--paper);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand, .display {
+      font-family: 'Sora', 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img, svg { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Shared pieces ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 9999px;
+      border: 2px solid var(--ink); background: #fff; color: var(--ink);
+      font: 500 14px/20px 'Inter', sans-serif; letter-spacing: 0.1px;
+      box-shadow: var(--shadow-sm); cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-yellow { background: var(--yellow); font-weight: 600; }
+    .btn-blue { background: var(--blue); color: #082f49; font-weight: 600; }
+    .btn-lg { padding: 16px 30px; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--ink); border-radius: 9999px;
+      padding: 6px 14px; font: 600 12px/16px 'Inter', sans-serif;
+      letter-spacing: 0.2px; width: fit-content;
+    }
+    .tag-upper { text-transform: uppercase; letter-spacing: 0.6px; }
+
+    .card {
+      background: #fff; border: 2px solid var(--ink);
+      border-radius: 24px; box-shadow: var(--shadow);
+    }
+
+    .icon-chip {
+      width: 44px; height: 44px; border-radius: 16px;
+      border: 2px solid var(--ink);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .icon-chip svg { width: 18px; height: 18px; }
+
+    /* ---------- Navigation ---------- */
+    .nav-wrap { position: absolute; top: 20px; left: 24px; right: 24px; z-index: 10; }
+    .nav {
+      max-width: 1232px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: #fff; border: 2px solid var(--ink); border-radius: 9999px;
+      padding: 14px 22px; box-shadow: 4px 4px 0 var(--ink);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.45px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 9999px; border: 2px solid var(--ink);
+      background: var(--amber); display: grid; place-items: center;
+    }
+    .brand-mark svg { width: 16px; height: 16px; }
+    .brand .ai { color: var(--navy); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-weight: 500; font-size: 14px; color: var(--ink); letter-spacing: 0.1px; }
+    .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 838px; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.9) 0 6%, transparent 7%),
+        radial-gradient(ellipse at 28% 8%, rgba(255,255,255,.85) 0 5%, transparent 6%),
+        linear-gradient(180deg, #7dd3fc 0%, #bae6fd 38%, #fde68a 62%, #86efac 78%, #4ade80 100%);
+    }
+    /* Figma raster backdrop (campus illustration) — replace this background with an exported asset if desired */
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(255,251,242,.0), rgba(255,251,242,0));
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px; padding-top: 156px; padding-bottom: 60px; align-items: center;
+    }
+    .hero-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 20px; }
+    .hero-panel {
+      background: rgba(255,251,242,.5);
+      border: 2px solid var(--ink); border-radius: 24px;
+      box-shadow: var(--shadow); padding: 34px;
+      display: flex; flex-direction: column; gap: 20px;
+      backdrop-filter: blur(2px);
+    }
+    .status-pill {
+      background: var(--cream); border: 2px solid var(--ink); border-radius: 9999px;
+      box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; width: fit-content;
+      font: 600 12px/16px 'Inter', sans-serif; letter-spacing: 0.2px; color: var(--ink);
+    }
+    .status-dot { width: 10px; height: 10px; border-radius: 9999px; background: var(--mint); border: 1px solid var(--ink); }
+    .hero h1 {
+      font-size: 56px; line-height: 62px; letter-spacing: -1.1px; font-weight: 600;
+    }
+    .hero-sub { font-size: 16px; line-height: 26px; color: var(--body); max-width: 656px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 4px; }
+
+    .metrics {
+      width: 100%; max-width: 512px;
+      display: flex; gap: 24px; align-items: stretch;
+      background: #fff; border: 2px solid var(--ink); border-radius: 24px;
+      box-shadow: var(--shadow); padding: 18px 26px;
+    }
+    .metric { flex: 1 1 0; min-width: 0; }
+    .metric strong { display: block; font: 700 20px/26px 'Sora', sans-serif; letter-spacing: -0.2px; }
+    .metric span { display: block; font: 500 12px/16px 'Inter', sans-serif; letter-spacing: 0.2px; color: var(--body); }
+
+    .hero-right { grid-column: 7 / span 6; display: flex; justify-content: center; }
+    .stage {
+      width: 100%; max-width: 512px; background: #fff;
+      border: 2px solid var(--ink); border-radius: 24px; box-shadow: var(--shadow);
+      padding: 14px;
+    }
+    .stage-art {
+      aspect-ratio: 4 / 3; border: 2px solid var(--ink); border-radius: 16px;
+      background:
+        linear-gradient(180deg, #bae6fd 0%, #fff3d6 55%, #86efac 56%, #4ade80 100%);
+      position: relative; overflow: hidden;
+    }
+    .stage-art .building {
+      position: absolute; left: 14%; right: 14%; bottom: 30%; height: 42%;
+      background: linear-gradient(180deg, #fde68a, #fcd34d);
+      border: 2px solid var(--ink); border-radius: 12px 12px 0 0;
+    }
+    .stage-art .sun {
+      position: absolute; top: 12%; right: 12%; width: 48px; height: 48px;
+      border-radius: 9999px; background: var(--amber); border: 2px solid var(--ink);
+    }
+    .stage-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 0; }
+    .dots { display: flex; gap: 8px; }
+    .dots span { width: 12px; height: 12px; border-radius: 9999px; border: 1px solid var(--ink); }
+    .stage-foot small { font: 500 12px/16px 'Inter', sans-serif; letter-spacing: 0.2px; color: var(--body); }
+
+    .doodle-chip {
+      background: var(--cream); border: 2px solid var(--ink); border-radius: 16px;
+      box-shadow: var(--shadow-sm); padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px; width: fit-content;
+      font: 600 12px/16px 'Inter', sans-serif; letter-spacing: 0.2px; color: var(--ink);
+    }
+    .doodle-chip .icon-chip { width: 32px; height: 32px; border-radius: 12px; }
+    .doodle-chip .icon-chip svg { width: 16px; height: 16px; }
+    .chip-stack { display: flex; flex-direction: column; gap: 16px; }
+    .chip-stack .doodle-chip:nth-child(2) { margin-left: 40px; }
+
+    /* ---------- Sketchbook sections ---------- */
+    .sketchbook {
+      position: relative;
+      background:
+        linear-gradient(180deg, #fde68a 0%, #fff3d6 18%, #fff9ec 60%, #fff3d6 100%);
+      border-top: 10px solid #040404;
+      overflow: hidden;
+    }
+    .sketchbook::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(30,27,24,.07) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .section { position: relative; padding: 80px 0; }
+    .section-head { display: flex; flex-direction: column; gap: 12px; max-width: 672px; margin-bottom: 40px; }
+    .section-head h2 { font-size: 40px; line-height: 46px; letter-spacing: -0.8px; font-weight: 600; }
+    .section-head p { font-size: 16px; line-height: 26px; }
+
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .split-card {
+      padding: 34px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .split-card .body { display: flex; flex-direction: column; gap: 16px; }
+    .split-card h3 { font: 700 20px/26px 'Sora', sans-serif; letter-spacing: -0.2px; }
+    .split-card p { font-size: 14px; line-height: 22px; }
+    .split-foot {
+      border-top: 2px solid var(--line); padding-top: 18px;
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .split-foot .meta { font: 500 12px/16px 'Inter', sans-serif; letter-spacing: 0.2px; color: var(--body); }
+    .split-foot .meta-mono { font: 700 14px/20px 'JetBrains Mono', monospace; color: var(--navy); }
+
+    .features { position: relative; padding: 64px 0 128px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .feature {
+      padding: 26px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .feature h4 { font: 700 16px/22px 'Inter', sans-serif; color: var(--ink); }
+    .feature p { font-size: 14px; line-height: 22px; }
+
+    .cta-banner {
+      background: var(--cream); border: 2px solid var(--ink); border-radius: 24px;
+      box-shadow: var(--shadow); padding: 50px; margin-top: 40px;
+      display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+    }
+    .cta-banner h2 { font: 600 40px/46px 'Sora', sans-serif; letter-spacing: -0.8px; }
+    .cta-banner p { font-size: 16px; line-height: 26px; max-width: 576px; }
+
+    /* ---------- Form section ---------- */
+    .signup { padding: 40px 0 80px; }
+    .signup-card {
+      max-width: 640px; margin: 0 auto; padding: 40px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .signup-card h2 { font: 600 32px/38px 'Sora', sans-serif; letter-spacing: -0.6px; }
+    .signup-card > p { font-size: 15px; line-height: 24px; }
+    .form { display: grid; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font: 600 13px/18px 'Inter', sans-serif; color: var(--ink); }
+    .field input {
+      font: 400 15px/22px 'Inter', sans-serif; color: var(--ink);
+      background: #fff; border: 2px solid var(--ink); border-radius: 14px;
+      padding: 14px 16px; box-shadow: var(--shadow-sm); outline: none;
+      transition: box-shadow .15s ease, background .15s ease;
+      width: 100%;
+    }
+    .field input::placeholder { color: #9a9088; }
+    .field input:focus { background: var(--paper); box-shadow: 4px 4px 0 var(--blue); }
+    .field input:invalid:not(:placeholder-shown) { border-color: var(--rose); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .form-actions .btn[disabled] { opacity: .6; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); }
+    .status {
+      display: none; border: 2px solid var(--ink); border-radius: 16px;
+      padding: 14px 16px; box-shadow: var(--shadow-sm);
+      font: 600 14px/20px 'Inter', sans-serif; color: var(--ink);
+    }
+    .status.show { display: block; }
+    .status.ok { background: #d1fae5; }
+    .status.err { background: var(--pink); }
+
+    /* ---------- Footer ---------- */
+    .footer { background: var(--cream); border-top: 2px solid var(--ink); }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+      padding: 32px 24px; max-width: 1280px; margin: 0 auto;
+    }
+    .footer-brand { display: flex; gap: 12px; align-items: center; }
+    .footer-brand strong { font: 700 16px/22px 'Sora', sans-serif; color: var(--ink); }
+    .footer-brand strong span { color: var(--navy); }
+    .footer-brand small { font: 500 12px/16px 'Inter', sans-serif; letter-spacing: .2px; color: var(--body); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font: 500 14px/20px 'Inter', sans-serif; letter-spacing: .1px; color: var(--body); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .nav-links { gap: 18px; }
+      .hero h1 { font-size: 46px; line-height: 52px; }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero { min-height: auto; }
+      .nav-wrap { top: 16px; left: 16px; right: 16px; }
+      .hero-grid { padding-top: 120px; grid-template-columns: 1fr; }
+      .hero-left, .hero-right { grid-column: 1 / -1; }
+      .hero-panel { padding: 26px; }
+      .hero h1 { font-size: 42px; line-height: 48px; letter-spacing: -0.8px; }
+      .hero-right { justify-content: flex-start; }
+      .chip-stack { flex-direction: row; flex-wrap: wrap; }
+      .chip-stack .doodle-chip:nth-child(2) { margin-left: 0; }
+      .split-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-head h2, .cta-banner h2 { font-size: 32px; line-height: 38px; }
+    }
+
+    @media (max-width: 600px) {
+      .container, .footer-inner { padding-left: 16px; padding-right: 16px; }
+      .nav { padding: 10px 14px; }
+      .nav-actions .btn-outline { display: none; }
+      .hero-panel { padding: 22px; }
+      .hero h1 { font-size: 34px; line-height: 40px; }
+      .hero-sub { font-size: 15px; line-height: 24px; }
+      .metrics { gap: 12px; padding: 14px 16px; }
+      .metric strong { font-size: 17px; }
+      .section { padding: 56px 0; }
+      .section-head h2 { font-size: 28px; line-height: 34px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 32px 22px; }
+      .cta-banner h2 { font-size: 26px; line-height: 32px; }
+      .signup-card { padding: 26px 20px; }
+      .signup-card h2 { font-size: 26px; line-height: 32px; }
+      .form-actions .btn { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HERO (Figma: 3D CINEMATIC CAMPUS MOTION HERO + NAVIGATION) ============ -->
+  <header class="hero" id="top">
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Primary">
+        <a href="#top" class="brand" aria-label="NEXORA AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </span>
+          <span>NEXORA <span class="ai">AI</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#features">AI Tools</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#get-started" class="btn btn-outline">Sign In</a>
+          <a href="#get-started" class="btn btn-yellow">Get Started</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-panel">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Intelligent Assessment Ecosystem
+            </span>
+            <h1>Examinations,<br />Reimagined by AI.</h1>
+            <p class="hero-sub">
+              Create smarter assessments, experience cheerful distraction-free exams, and turn every student milestone into clear academic insight.
+            </p>
+            <div class="hero-ctas">
+              <a href="#platform" class="btn btn-yellow btn-lg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></svg>
+                Explore the Platform
+              </a>
+              <a href="#get-started" class="btn btn-lg">
+                Enter Portal
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="metrics" role="list">
+            <div class="metric" role="listitem"><strong style="color:var(--ink)">99.4%</strong><span>Grading Precision</span></div>
+            <div class="metric" role="listitem"><strong style="color:var(--navy)">4.2x</strong><span>Faster Authoring</span></div>
+            <div class="metric" role="listitem"><strong style="color:var(--wine)">120+</strong><span>Institutions</span></div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="stage">
+            <div class="stage-art" role="img" aria-label="Minimal doodle cartoon illustration of NEXORA AI academic campus">
+              <div class="sun"></div>
+              <div class="building"></div>
+            </div>
+            <div class="stage-foot">
+              <div class="dots" aria-hidden="true">
+                <span style="background:var(--rose)"></span>
+                <span style="background:var(--amber)"></span>
+                <span style="background:var(--mint)"></span>
+              </div>
+              <small>NEXORA Campus Studio</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip-stack" style="position:relative; z-index:2; padding-bottom:40px;">
+        <div class="doodle-chip">
+          <span class="icon-chip" style="background:var(--sky)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+          </span>
+          AI Question Gen
+        </div>
+        <div class="doodle-chip">
+          <span class="icon-chip" style="background:var(--pink)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          </span>
+          Auto Evaluation
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN SKETCHBOOK SECTIONS ============ -->
+  <main class="sketchbook">
+
+    <!-- DUAL-ROLE PLATFORM SHOWCASE -->
+    <section class="section" id="platform">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag tag-upper" style="background:var(--peach)">Dual-Role Intelligence</span>
+          <h2>Built for both faculty<br />precision and student clarity.</h2>
+          <p>Dedicated portals keep examination authoring, live assessment delivery, and AI-guided learning cleanly separated.</p>
+        </div>
+
+        <div class="split-grid">
+          <article class="card split-card">
+            <div class="body">
+              <span class="tag" style="background:var(--pink); color:var(--wine)">Faculty Workspace</span>
+              <h3>AI Question Generation Studio</h3>
+              <p>Upload PDF or DOCX lecture materials, pick subject difficulty, and synthesize balanced MCQs, True/False, and short-answer prompts with verified explanations.</p>
+            </div>
+            <div class="split-foot">
+              <span class="meta">Math, CS, Physics &amp; AI</span>
+              <a href="#get-started" class="btn">Preview AI Studio</a>
+            </div>
+          </article>
+
+          <article class="card split-card">
+            <div class="body">
+              <span class="tag" style="background:var(--sky); color:var(--navy)">Student Insights</span>
+              <h3>Intelligent Student Analytics</h3>
+              <p>Visualize subject mastery, accuracy trends, and time-spent pacing with actionable AI revision recommendations tailored to weak topics.</p>
+            </div>
+            <div class="split-foot">
+              <span class="meta-mono">+12% Avg Mastery</span>
+              <a href="#features" class="btn btn-blue">View Insights</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM CAPABILITIES -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag tag-upper" style="background:var(--pink); color:var(--wine)">Ecosystem Capabilities</span>
+          <h2>Every stage of assessment,<br />sketched with clarity.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card feature">
+            <div class="icon-chip" style="background:var(--sky)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0c4a6e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>
+            </div>
+            <h4>AI Question Generation</h4>
+            <p>Draft calibrated assessments from course documents with instant difficulty tagging and faculty review controls.</p>
+          </article>
+
+          <article class="card feature">
+            <div class="icon-chip" style="background:var(--peach)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <h4>Smart Online Examinations</h4>
+            <p>Distraction-free testing canvas with persistent countdown timers, question state tracking, and mark-for-review.</p>
+          </article>
+
+          <article class="card feature">
+            <div class="icon-chip" style="background:rgba(52,211,153,.35)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#022c22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </div>
+            <h4>Intelligent Analytics</h4>
+            <p>Radar subject comparisons, score trajectories, and weakest-topic diagnostics tailored to each learner.</p>
+          </article>
+
+          <article class="card feature">
+            <div class="icon-chip" style="background:var(--pink)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#881337" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M4 12h16M4 18h8"/><circle cx="18" cy="6" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+            </div>
+            <h4>Faculty Exam Management</h4>
+            <p>Step-by-step exam builder, searchable Question Bank, student evaluation viewer, and cohort pass-rate reporting.</p>
+          </article>
+
+          <article class="card feature">
+            <div class="icon-chip" style="background:var(--sky)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0c4a6e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h4>AI Student Assistant</h4>
+            <p>Conversational study partner that simplifies complex theorems, generates 10 practice MCQs, and builds revision plans.</p>
+          </article>
+
+          <article class="card feature">
+            <div class="icon-chip" style="background:var(--peach)" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h4>Secure Assessment Flow</h4>
+            <p>Strict role separation between Student and Faculty portals, randomized question orders, and transparent grading trails.</p>
+          </article>
+        </div>
+
+        <!-- FINAL CTA BANNER -->
+        <div class="cta-banner" id="about">
+          <h2>Your next academic<br />breakthrough starts here.</h2>
+          <p>Experience how NEXORA AI brings clarity to faculty authoring and confidence to every student examination.</p>
+          <a href="#get-started" class="btn btn-yellow btn-lg">
+            Get Started
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e1b18" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGN-UP FORM (3 fields: name, email, phone) -->
+    <section class="signup" id="get-started">
+      <div class="container">
+        <div class="card signup-card">
+          <span class="tag tag-upper" style="background:var(--sky); color:var(--navy); width:fit-content">Get Started</span>
+          <h2>Request early access</h2>
+          <p>Leave your details and our team will reach out to set up your NEXORA AI workspace.</p>
+
+          <form id="signupForm" class="form" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="jane@university.edu" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-yellow btn-lg" id="submitBtn">Get Started</button>
+            </div>
+
+            <div id="statusOk" class="status ok" role="status">Thanks! Your details have been submitted.</div>
+            <div id="statusErr" class="status err" role="alert">Something went wrong. Please check your connection and try again.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong class="brand">NEXORA <span>AI</span></strong>
+        <small>© 2026 NEXORA Academic Systems</small>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#platform">Platform</a>
+        <a href="#features">Features</a>
+        <a href="#get-started">Sign In</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Deployed Google Apps Script Web App URL
+      var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyJZ_W3CGXDKwgAt4iOukgoW2HXJZJ1gYoLerduLZ_lV4b75VUEQw0luITHio4r7PaY/exec";
+
+      var form = document.getElementById("signupForm");
+      var nameEl = document.getElementById("name");
+      var emailEl = document.getElementById("email");
+      var phoneEl = document.getElementById("phone");
+      var submitBtn = document.getElementById("submitBtn");
+      var statusOk = document.getElementById("statusOk");
+      var statusErr = document.getElementById("statusErr");
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        submitBtn.textContent = isLoading ? "Submitting..." : "Get Started";
+      }
+
+      function showSuccess() {
+        statusErr.classList.remove("show");
+        statusOk.classList.add("show");
+        form.reset();
+        setLoading(false);
+      }
+
+      function showError() {
+        statusOk.classList.remove("show");
+        statusErr.classList.add("show");
+        setLoading(false);
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        statusOk.classList.remove("show");
+        statusErr.classList.remove("show");
+
+        // Basic validation on the three fields
+        if (!nameEl.value.trim() || !emailEl.value.trim() || !phoneEl.value.trim() || !emailEl.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        var params = new URLSearchParams({
+          name: nameEl.value.trim(),
+          email: emailEl.value.trim(),
+          phone: phoneEl.value.trim()
+        });
+        var url = SCRIPT_URL + "?" + params.toString();
+
+        setLoading(true);
+
+        // Opaque response (no-cors): the request is sent, the response is intentionally not read.
+        fetch(url, { method: "GET", mode: "no-cors" })
+          .then(function () { showSuccess(); })
+          .catch(function () { showError(); });
+      });
+    })();
+  </script>
+</body>
+</html>
